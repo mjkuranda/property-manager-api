@@ -1,4 +1,4 @@
-import { injectable } from 'tsyringe';
+import { inject, injectable } from 'tsyringe';
 import { PropertyRepository } from '../database/repositories/property.repository';
 import { PropertyChunk, PropertyFilters } from '../types/property.repository.type';
 import { PropertyDocument } from '../database/documents/property.document';
@@ -15,8 +15,8 @@ import { NotFoundError } from '../errors/not-found.error';
 export class PropertyService {
 
     constructor(
-        private readonly propertyRepository: PropertyRepository,
-        private readonly weatherStackService: WeatherStackService
+        @inject(PropertyRepository) private readonly propertyRepository: PropertyRepository,
+        @inject(WeatherStackService) private readonly weatherStackService: WeatherStackService
     ) {}
 
     public async getAll(page: number = 1, limit: number = 10, filters?: PropertyFilters, sortOrder?: SortOrder): Promise<PropertyChunk> {
