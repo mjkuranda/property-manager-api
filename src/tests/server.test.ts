@@ -1,5 +1,5 @@
+import request from 'supertest';
 import { initializeApp } from '../helpers/server.helper';
-import { Express } from 'express';
 
 function mockedLoggerFunc(msg: string) {
     return msg;
@@ -14,16 +14,38 @@ jest.mock('../logger', () => ({
     },
 }));
 
-describe('Server', () => {
-    let app: Express;
+jest.mock('../instances', () => ({
+    propertyService: {
+        getAll: jest.fn().mockResolvedValue({ properties: [], total: 0, page: 1, pages: 0 }),
+        getById: jest.fn(),
+        create: jest.fn(),
+        delete: jest.fn(),
+    },
+    mongoService: {},
+}));
 
-    beforeAll(() => {
-        app = initializeApp();
+describe('Server', () => {
+    const app = initializeApp();
+
+    describe('Health', () => {
+        test('GET /health returns 200 and status ok', async () => {
+            const res = await request(app).get('/health');
+
+            expect(res.status).toBe(200);
+            expect(res.body).toEqual({ status: 'ok' });
+        });
     });
 
-    describe('Basic tests', () => {
-        test('should pass', async () => {
-            expect(app).not.toBeUndefined();
+    describe('GraphQL', () => {
+        test('POST /graphql accepts getProperties query', async () => {
+            const res = await request(app)
+                .post('/graphql')
+                .set('Content-Type', 'application/json')
+                .send({ query: 'query { getProperties(page: 1, limit: 10) { total page pages } }' });
+
+            expect(res.status).toBe(200);
+            expect(res.body).toHaveProperty('data');
+            expect(res.body.data.getProperties).toMatchObject({ total: 0, page: 1, pages: 0 });
         });
     });
 });

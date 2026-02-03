@@ -1,6 +1,8 @@
 export class ApiError extends Error {
 
-    constructor(message: string, private readonly statusCode: number) {
+    constructor(message: string, public readonly statusCode: number) {
         super(message);
+        this.name = 'ApiError';
+        Object.setPrototypeOf(this, ApiError.prototype);
     }
 }

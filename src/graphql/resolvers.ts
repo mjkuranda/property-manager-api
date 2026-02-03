@@ -14,7 +14,8 @@ const errorWrapper = (resolver: any) => async (parent: any, args: any, context: 
 
 export const resolvers = {
     Query: {
-        getProperties: errorWrapper(async (_: any, { page, limit, filters, sortOrder }: GetPropertiesParams) => await propertyService.getAll(page, limit, filters, sortOrder)),
+        getProperties: errorWrapper(async (_: any, { page, limit, filters, sortOrder }: GetPropertiesParams) =>
+            await propertyService.getAll(page, limit, filters ?? undefined, (sortOrder ?? 'asc') as 'asc' | 'desc')),
         getPropertyById: errorWrapper(async (_: any, { id }: PropertyByIdParam) => await propertyService.getById(id))
     },
     Mutation: {
