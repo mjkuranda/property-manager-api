@@ -71,13 +71,12 @@ describe('PropertyService', () => {
     });
 
     test('should delete property', async () => {
-        const mockDeleteResponse = { success: true, message: 'Property deleted' };
-        jest.spyOn(propertyRepository, 'delete').mockResolvedValueOnce(mockDeleteResponse as any);
+        jest.spyOn(propertyRepository, 'delete').mockResolvedValueOnce(true);
         jest.spyOn(mongoose, 'isValidObjectId').mockResolvedValueOnce(true as never);
 
         const result = await propertyService.delete('valid-id');
 
-        expect(result).toEqual(mockDeleteResponse);
+        expect(result).toEqual({ success: true, message: 'Property deleted' });
         expect(propertyRepository.delete).toHaveBeenCalledWith('valid-id');
     });
 

@@ -1,7 +1,7 @@
 export interface ApiConfig {
-    port: string | number;
+    port: number;
     wsApiAccessKey: string;
     mongoHostname: string;
-    mongoPort: string | number;
+    mongoPort: number;
     mongoDbName: string;
 }

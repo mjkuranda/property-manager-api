@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-02-03
+### Added
+- [Marek Kurańda](https://github.com/mjkuranda): GraphQL `getProperties` optional `filters` and `sortOrder` (schema aligned with resolvers).
+- [Marek Kurańda](https://github.com/mjkuranda): Health check route `GET /health`.
+- [Marek Kurańda](https://github.com/mjkuranda): README expanded with description, prerequisites, env table, and example GraphQL/curl usage.
+- [Marek Kurańda](https://github.com/mjkuranda): Server tests: HTTP health and GraphQL getProperties (supertest).
+### Changed
+- [Marek Kurańda](https://github.com/mjkuranda): Config: PORT/MONGO_PORT parsed as number; WEATHERSTACK_API_ACCESS_KEY required in production.
+- [Marek Kurańda](https://github.com/mjkuranda): ApiError and all custom error subclasses: proper Error subclassing (name, prototype) for instanceof and stack.
+- [Marek Kurańda](https://github.com/mjkuranda): PropertyService delete test: repository.delete mocked as boolean; assert service return shape.
+### Fixed
+- [Marek Kurańda](https://github.com/mjkuranda): GraphQL schema/resolver mismatch for getProperties (filters, sortOrder).
+
 ## [0.6.0] - 2026-02-03
 ### Added
 - [Marek Kurańda](https://github.com/mjkuranda): DI Container management using `tsyringe`.

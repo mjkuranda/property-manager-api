@@ -27,8 +27,19 @@ const typeDefs = `
         wind_speed: Float
     }
     
+    input PropertyFiltersInput {
+        city: String
+        state: String
+        zipCode: Int
+    }
+    
+    enum SortOrderEnum {
+        asc
+        desc
+    }
+    
     type Query {
-        getProperties(page: Int!, limit: Int!): PropertyChunk!
+        getProperties(page: Int!, limit: Int!, filters: PropertyFiltersInput, sortOrder: SortOrderEnum): PropertyChunk!
         getPropertyById(id: ID!): Property
     }
     
