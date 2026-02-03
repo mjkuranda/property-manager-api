@@ -1,9 +1,11 @@
+import { injectable } from 'tsyringe';
 import { config } from '../config';
 import { logger } from '../logger';
 import { WsApiResponse } from '../types/ws-api.type';
 import { WsResponseCountryError } from '../errors/ws-response-country.error';
 import { ResponseError } from '../errors/response.error';
 
+@injectable()
 export class WeatherStackService {
 
     public async get(city: string, state: string, zipCode: number): Promise<WsApiResponse> {

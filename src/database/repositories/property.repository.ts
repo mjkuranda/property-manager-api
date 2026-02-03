@@ -1,11 +1,16 @@
+import { inject, injectable } from 'tsyringe';
 import { Model, SortOrder } from 'mongoose';
 import { PropertyDocument } from '../documents/property.document';
 import { PropertyChunk, PropertyFilters } from '../../types/property.repository.type';
 import { CreatePropertyDto } from '../../dtos/create-property.dto';
+import { PROPERTY_MODEL } from '../../di/tokens';
 
+@injectable()
 export class PropertyRepository {
 
-    constructor(private readonly propertyModel: Model<PropertyDocument>) {}
+    constructor(
+        @inject(PROPERTY_MODEL) private readonly propertyModel: Model<PropertyDocument>
+    ) {}
 
     public async getAll(page: number = 1, limit: number = 10, filters?: PropertyFilters, sortOrder?: SortOrder): Promise<PropertyChunk> {
         const skip = (page - 1) * limit;

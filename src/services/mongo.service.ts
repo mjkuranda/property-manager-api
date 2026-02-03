@@ -1,7 +1,9 @@
+import { injectable } from 'tsyringe';
 import { logger } from '../logger';
 import mongoose from 'mongoose';
 import { config } from '../config';
 
+@injectable()
 export class MongoService {
 
     public async connect(): Promise<void> {
