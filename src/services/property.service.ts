@@ -1,3 +1,4 @@
+import { injectable } from 'tsyringe';
 import { PropertyRepository } from '../database/repositories/property.repository';
 import { PropertyChunk, PropertyFilters } from '../types/property.repository.type';
 import { PropertyDocument } from '../database/documents/property.document';
@@ -10,6 +11,7 @@ import { NotValidStateError } from '../errors/not-valid-state.error';
 import { NotValidObjectIdError } from '../errors/not-valid-object-id.error';
 import { NotFoundError } from '../errors/not-found.error';
 
+@injectable()
 export class PropertyService {
 
     constructor(
